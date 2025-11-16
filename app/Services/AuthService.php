@@ -7,7 +7,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
-
+use App\Events\UserRegistered;
+use App\Events\UserLoggedin;
 
 class AuthService
 {
@@ -20,6 +21,8 @@ class AuthService
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;
+
+        event(new UserRegistered($user));
 
         return [
             'user' => $user,
@@ -37,6 +40,8 @@ class AuthService
             //     $user->tokens()->delete();
             // }
             $token = $user->createToken('auth_token')->plainTextToken;
+
+            event(new UserLoggedin($user));
 
             return [
                 'user' => $user,

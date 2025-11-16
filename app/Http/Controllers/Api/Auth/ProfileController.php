@@ -53,4 +53,37 @@ class ProfileController extends Controller
         return $this->successResponse(null, $isChanged['message'], 200);
     }
 
+    public function notifications(Request $request)
+    {
+        $user = $request->user();
+
+        $notifications = $user->notifications()->get();
+
+        return $this->successResponse($notifications, 'User notifications retrieved successfully', 200);
+    }
+
+    public function markNotificationsAsRead(Request $request, $id)
+    {
+        $user = $request->user();
+
+        $notification = $user->unreadNotifications()->find($id);
+
+        if ($notification) {
+            $notification->markAsRead();
+            return $this->successResponse(null, 'Notification marked as read', 200);
+        }
+
+        return $this->errorResponse('Notification not found', 404);
+    }
+
+    public function markAllNotificationsAsRead(Request $request)
+    {
+        $user = $request->user();
+
+        $user->unreadNotifications()->update(['read_at' => now()]);
+
+        return $this->successResponse(null, 'All notifications marked as read', 200);
+    }
+
+
 }

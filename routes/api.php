@@ -24,5 +24,8 @@ Route::prefix('auth')->name('auth.')->group(function () {
         Route::post('delete-account', [ProfileController::class, 'delete_account'])->name('delete_account');
         Route::post('change-password', [ProfileController::class, 'change_password'])->name('change_password');
         Route::post('logout', [LogoutController::class, 'logout'])->name('logout');
+        Route::get('notifications', [ProfileController::class, 'notifications'])->name('notifications');
+        Route::post('notifications/mark-as-read/{id}', [ProfileController::class, 'markNotificationsAsRead'])->name('notifications.mark_as_read');
+        Route::post('notifications/mark-all-as-read', [ProfileController::class, 'markAllNotificationsAsRead'])->name('notifications.mark_all_as_read');
     });
 });
